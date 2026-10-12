@@ -226,10 +226,10 @@ public class SsoAreaSyncService {
 	}
 
 	public List<Map<String, Object>> obtenerTodasLasAreas() {
-		List<RefArea> areas = areaRepo.findAll();
+		List<RefAreaAlt> areas = areaRepoAlt.findByEstArea("A");
 		List<Map<String, Object>> lista = new ArrayList<>();
 
-		for (RefArea a : areas) {
+		for (RefAreaAlt a : areas) {
 			Map<String, Object> item = new HashMap<>();
 			item.put("codigo", a.getCodArea());
 			item.put("nombre", a.getNomArea());
@@ -243,14 +243,14 @@ public class SsoAreaSyncService {
 
 	public Map<String, Object> obtenerAreaPorCodigo(Short codigo) {
 		Map<String, Object> item = new HashMap<>();
-		Optional<RefArea> opt = areaRepo.findById(codigo);
+		Optional<RefAreaAlt> opt = areaRepoAlt.findById(codigo);
 
 		if (opt.isEmpty()) {
 			item.put("error", "Área no encontrada con código " + codigo);
 			return item;
 		}
 
-		RefArea a = opt.get();
+		RefAreaAlt a = opt.get();
 		item.put("codigo", a.getCodArea());
 		item.put("nombre", a.getNomArea());
 		item.put("estado", a.getEstArea());

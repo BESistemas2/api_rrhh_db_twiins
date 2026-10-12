@@ -236,10 +236,10 @@ public class SsoCargoSyncService {
 	}
 
 	public List<Map<String, Object>> obtenerTodosLosCargos() {
-		List<RefCargo> cargos = cargoRepo.findAll();
+		List<RefCargoAlt> cargos = cargoRepoAlt.findByEstCargo("A");
 		List<Map<String, Object>> lista = new ArrayList<>();
 
-		for (RefCargo c : cargos) {
+		for (RefCargoAlt c : cargos) {
 			Map<String, Object> item = new HashMap<>();
 			item.put("codigo", c.getCodCargo());
 			item.put("nombre", c.getNomCargo());
@@ -255,14 +255,14 @@ public class SsoCargoSyncService {
 
 	public Map<String, Object> obtenerCargoPorCodigo(Long codigo) {
 		Map<String, Object> item = new HashMap<>();
-		Optional<RefCargo> opt = cargoRepo.findById(codigo.shortValue());
+		Optional<RefCargoAlt> opt = cargoRepoAlt.findById(codigo.shortValue());
 
 		if (opt.isEmpty()) {
 			item.put("error", "Cargo no encontrado con código " + codigo);
 			return item;
 		}
 
-		RefCargo c = opt.get();
+		RefCargoAlt c = opt.get();
 		item.put("codigo", c.getCodCargo());
 		item.put("nombre", c.getNomCargo());
 		item.put("estado", c.getEstCargo());

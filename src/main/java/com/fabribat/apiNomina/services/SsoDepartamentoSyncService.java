@@ -276,10 +276,10 @@ public class SsoDepartamentoSyncService {
 	}
 
 	public List<Map<String, Object>> obtenerTodosLosDepartamentos() {
-		List<RefDepartamento> departamentos = departamentoRepo.findAll();
+		List<RefDepartamentoAlt> departamentos = departamentoRepoAlt.findByEstDepartamento("A");
 		List<Map<String, Object>> lista = new ArrayList<>();
 
-		for (RefDepartamento d : departamentos) {
+		for (RefDepartamentoAlt d : departamentos) {
 			Map<String, Object> item = new HashMap<>();
 			item.put("codigo", d.getCodDepartamento());
 			item.put("nombre", d.getNomDepartamento());
@@ -294,14 +294,14 @@ public class SsoDepartamentoSyncService {
 
 	public Map<String, Object> obtenerDepartamentoPorCodigo(String codigo) {
 		Map<String, Object> item = new HashMap<>();
-		Optional<RefDepartamento> opt = departamentoRepo.findById(Short.parseShort(codigo));
+		Optional<RefDepartamentoAlt> opt = departamentoRepoAlt.findById(Short.parseShort(codigo));
 
 		if (opt.isEmpty()) {
 			item.put("error", "Departamento no encontrado con código " + codigo);
 			return item;
 		}
 
-		RefDepartamento d = opt.get();
+		RefDepartamentoAlt d = opt.get();
 		item.put("codigo", d.getCodDepartamento());
 		item.put("nombre", d.getNomDepartamento());
 		item.put("estado", d.getEstDepartamento());
